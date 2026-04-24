@@ -1,6 +1,6 @@
 {
   "name": "@dropkit/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "dropkit SDK: file uploads and signed URLs for any JS runtime.",
   "license": "MIT",
   "homepage": "https://dropkit.app",

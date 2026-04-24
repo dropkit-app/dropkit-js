@@ -1,6 +1,6 @@
 {
   "name": "@dropkit/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "dropkit CLI: one command to wire file uploads into any JS/TS project.",
   "license": "MIT",
   "homepage": "https://dropkit.app",
