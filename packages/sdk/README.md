@@ -26,8 +26,16 @@ Every method returns `{ data, error }`. Exactly one is non-null.
 
 ```ts
 client.upload(file, { visibility?, metadata?, onProgress?, signal? });
-client.sign(fileId, { expiresIn? });
+client.sign(fileId, { expiresIn?, transform? });
 client.delete(fileId);
+```
+
+Pass `transform` to bake image-resize params into the signed URL so it works directly as an `<img src>`:
+
+```ts
+const { data } = await client.sign(fileId, {
+  transform: { w: 200, h: 200, fit: 'cover', format: 'webp' },
+});
 ```
 
 ## Functional exports

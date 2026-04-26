@@ -1,6 +1,6 @@
 {
   "name": "@dropkit/sdk",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "dropkit SDK: file uploads and signed URLs for any JS runtime.",
   "license": "MIT",
   "homepage": "https://dropkit.app",
@@ -12,7 +12,13 @@
   "bugs": {
     "url": "https://github.com/dropkit-app/dropkit-js/issues"
   },
-  "keywords": ["dropkit", "upload", "file-upload", "cdn", "sdk"],
+  "keywords": [
+    "dropkit",
+    "upload",
+    "file-upload",
+    "cdn",
+    "sdk"
+  ],
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -22,7 +28,10 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "rm -rf dist && tsc",

@@ -1,6 +1,6 @@
 {
   "name": "@dropkit/cli",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "dropkit CLI: one command to wire file uploads into any JS/TS project.",
   "license": "MIT",
   "homepage": "https://dropkit.app",
@@ -12,12 +12,21 @@
   "bugs": {
     "url": "https://github.com/dropkit-app/dropkit-js/issues"
   },
-  "keywords": ["dropkit", "cli", "upload", "file-upload", "cdn"],
+  "keywords": [
+    "dropkit",
+    "cli",
+    "upload",
+    "file-upload",
+    "cdn"
+  ],
   "type": "module",
   "bin": {
     "dropkit": "./dist/index.js"
   },
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
     "build": "rm -rf dist && tsc",
     "dev": "tsc --watch",

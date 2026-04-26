@@ -3,6 +3,7 @@ import type {
   ApiResult,
   CompleteUploadResponse,
   FileVisibility,
+  ImageTransform,
   SignFileUrlResponse,
   SignUploadRequest,
   SignUploadResponse,
@@ -37,6 +38,10 @@ export interface SignUrlOptions {
   endpoint?: string;
   /** Seconds until the signed URL expires. Default 3600 (1 hour), max 604800 (7 days). */
   expiresIn?: number;
+  /** Image transform baked into the signed URL (image files only). The CDN
+   *  applies these on read, so a single signed URL can be used directly as an
+   *  `<img src>` for a thumbnail. */
+  transform?: ImageTransform;
   signal?: AbortSignal;
 }
 
@@ -130,9 +135,19 @@ export async function upload(
  * Mint a time-limited signed URL for a file. Use this to serve private files
  * to a browser. Works for public files too; they just don't need it.
  *
+ * Pass `transform` to bake image-resize params into the URL. The CDN applies
+ * them on read so the URL works as an `<img src>` for a thumbnail.
+ *
  * @example
  * const { data, error } = await signFileUrl('abc123', { key: 'sk_live_...', expiresIn: 3600 });
  * if (data) window.location.href = data.url;
+ *
+ * @example
+ * // 200x200 webp thumbnail in one call
+ * const { data } = await signFileUrl('abc123', {
+ *   key: 'sk_live_...',
+ *   transform: { w: 200, h: 200, fit: 'cover', format: 'webp' },
+ * });
  */
 export async function signFileUrl(
   fileId: string,
@@ -145,7 +160,7 @@ export async function signFileUrl(
   const res = await fetch(`${endpoint}/v1/files/${fileId}/sign`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${options.key}` },
-    body: JSON.stringify({ expiresIn: options.expiresIn }),
+    body: JSON.stringify({ expiresIn: options.expiresIn, transform: options.transform }),
     signal: options.signal,
   });
   if (!res.ok) return { data: null, error: await readApiError(res) };
@@ -253,7 +268,13 @@ export function dropkit(options: DropkitClientOptions): DropkitClient {
   };
 }
 
-export type { ApiError, ApiResult, FileVisibility, SignFileUrlResponse } from './types.js';
+export type {
+  ApiError,
+  ApiResult,
+  FileVisibility,
+  ImageTransform,
+  SignFileUrlResponse,
+} from './types.js';
 
 /**
  * Public key bundled with @dropkit/cli for zero-signup demo uploads.

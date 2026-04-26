@@ -46,6 +46,23 @@ export interface CompleteUploadResponse {
   publicUrl: string;
 }
 
+export interface ImageTransform {
+  /** Width in pixels. */
+  w?: number;
+  /** Height in pixels. */
+  h?: number;
+  /** Quality, 1-100. */
+  q?: number;
+  format?: 'webp' | 'avif' | 'jpeg' | 'png';
+  fit?: 'cover' | 'contain' | 'scale-down';
+}
+
+export interface SignFileUrlRequest {
+  expiresIn?: number;
+  /** Optional image transform baked into the returned URL. */
+  transform?: ImageTransform;
+}
+
 export interface SignFileUrlResponse {
   url: string;
   expiresAt: number;
